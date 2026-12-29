@@ -25,7 +25,7 @@
   const cleanNumber = String(CFG.whatsappNumber || "573187864254").replace(/\D/g, "");
   const defaultMsg =
     CFG.defaultGreeting ||
-    "Hola Impor-Repuestos, vengo de Repuestos para BMW Colombia y necesito cotizar.";
+    "Hola, vengo de Repuestos para BMW Colombia y necesito cotizar.";
 
   let activeIndex = 0;
   let selectedCity = "";
@@ -42,8 +42,13 @@
   if (brandTitle && CFG.brandName) brandTitle.textContent = CFG.brandName;
   if (disclaimerTop && CFG.disclaimer) disclaimerTop.textContent = CFG.disclaimer;
   if (footerDisclaimer && CFG.disclaimer) footerDisclaimer.textContent = CFG.disclaimer;
-  if (footerPartner && CFG.partnerName) {
-    footerPartner.textContent = `Gestionado para ${CFG.partnerName} · Despachos a las 32 capitales de Colombia.`;
+  if (footerPartner) {
+    const partner = String(CFG.partnerName || "").trim();
+    const safePartner =
+      partner && !/impor[\s-]?repuestos/i.test(partner)
+        ? partner
+        : "Repuestos para BMW Colombia";
+    footerPartner.textContent = `${safePartner} · Despachos a las 32 capitales de Colombia.`;
   }
 
   if (waTunnel) waTunnel.href = buildWaUrl(defaultMsg);
