@@ -3,66 +3,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Repuestos para BMW Colombia (1965–2026) | Cotización Directa</title>
-  <meta name="description" content="Fan page y catálogo independiente de repuestos para BMW en Colombia (1965–2026): chasis E10, E30, E36, E46, E90, F30, G20, G50, X1–X7, iX y línea M. Envíos nacionales." />
+  <title>Repuestos para BMW Colombia (1965–2026) | Envíos a las 32 Capitales</title>
+  <meta name="description" content="Catálogo independiente de repuestos para BMW en Colombia (1965–2026). Envíos a las 32 capitales departamentales. Cotiza por chasis o VIN." />
   <link rel="canonical" href="https://repuestosparabmwcolombia.onrender.com/" />
   <link rel="stylesheet" href="styles.css" />
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "AutoPartsStore",
-      "name": "Repuestos para BMW Colombia",
-      "description": "Catálogo informativo y túnel de cotización de repuestos BMW para Colombia (1965–2026).",
-      "url": "https://repuestosparabmwcolombia.onrender.com/",
-      "areaServed": "CO"
-    }
-  </script>
 </head>
 <body>
   <header class="hero">
-    <div class="container">
-      <span class="badge">CATÁLOGO INDEPENDIENTE · COLOMBIA</span>
-      <h1 id="brand-title">Repuestos para BMW Colombia</h1>
-      <p id="hero-subtitle">Cobertura de modelos <strong>1965–2026</strong> · Túnel directo a WhatsApp para cotizaciones por chasis, año o VIN con despacho a todo el país.</p>
-      <div class="actions">
-        <a id="wa-hero" class="btn primary" href="#" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
-        <a class="btn ghost" href="#catalogo">Buscar chasis (1965–2026)</a>
+    <div class="hero-overlay">
+      <div class="container">
+        <span class="badge">CATÁLOGO INDEPENDIENTE · 32 CAPITALES</span>
+        <h1 id="brand-title">Repuestos para BMW Colombia</h1>
+        <p id="hero-subtitle">Cobertura <strong>1965–2026</strong> · Cotizaciones por chasis, año o VIN con despacho a todo el país.</p>
+        <div class="actions">
+          <a id="wa-tunnel" class="btn primary" href="https://wa.me/573187864254" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+          <a class="btn ghost" href="#catalogo">Elegir serie BMW</a>
+        </div>
+        <p id="disclaimer-top" class="disclaimer"></p>
       </div>
-      <p id="disclaimer-top" class="disclaimer"></p>
     </div>
   </header>
 
   <main id="catalogo" class="container">
-    <div class="toolbar">
-      <input id="search" type="search" placeholder="Buscar serie, año o chasis (ej. E30, E46, F30, G20, X5, G50)..." />
-      <select id="era-filter">
-        <option value="all">Todos los años (1965–2026)</option>
-        <option value="clasicos">Clásicos (1965–1997)</option>
-        <option value="modernos">Modernos (1998–2018)</option>
-        <option value="actuales">Actuales (2019–2026)</option>
-      </select>
-    </div>
+    <section class="toolbar-wrap" aria-label="Buscador de series">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Filtrar serie, año o chasis (ej. E30, E46, F30, G20, X5, G50)..." />
+        <select id="era-filter">
+          <option value="all">Todos los años (1965–2026)</option>
+          <option value="clasicos">Clásicos (1965–1997)</option>
+          <option value="modernos">Modernos (1998–2018)</option>
+          <option value="actuales">Actuales (2019–2026)</option>
+        </select>
+      </div>
+      <p id="results-count" class="results-count"></p>
+    </section>
+
+    <section class="series-box" aria-label="Selector de series BMW">
+      <div class="series-box-head">
+        <h2>Series y chasis BMW (1965–2026)</h2>
+        <span>Toca una serie para abrir su túnel de cotización</span>
+      </div>
+      <div id="series-list" class="series-list"></div>
+    </section>
 
     <section class="mid-banner" aria-label="Cotización directa por chasis">
       <img src="IMG-20261229-WA0003.jpg" alt="Repuestos y componentes para BMW en Colombia" loading="lazy" />
       <div class="mid-banner-overlay">
         <h2>¿No ves tu referencia exacta?</h2>
-        <p>Envía año, chasis o VIN y te cotizamos por el túnel de WhatsApp.</p>
-        <a id="wa-mid" class="btn primary" href="#" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+        <p>Envíanos el año, chasis o los últimos 7 dígitos del VIN.</p>
+        <button type="button" class="btn primary" data-tunnel-action="vin">Solicitar cotización por VIN</button>
       </div>
     </section>
 
-    <p id="results-count" class="results-count"></p>
-    <section id="grid" class="grid"></section>
+    <section class="cities-box" aria-label="Envíos a las 32 capitales">
+      <div class="series-box-head">
+        <h2>Cobertura nacional</h2>
+        <span>Toca para desplegar las 32 capitales</span>
+      </div>
+      <div class="series-list">
+        <div class="series-item">
+          <button type="button" class="series-trigger" id="cities-trigger" aria-expanded="false">
+            <span class="series-name">Envíos a las 32 capitales de Colombia</span>
+            <span class="series-meta">32 ciudades · Despacho asegurado</span>
+          </button>
+          <div class="series-panel" id="cities-panel">
+            <div id="cities-chips" class="cities-chips"></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <a id="wa-float" class="wa-float" href="#" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">
-    WhatsApp
-  </a>
+  <button type="button" class="wa-float" id="wa-float-btn" aria-label="Abrir cotización">
+    Cotizar
+  </button>
 
   <footer class="footer">
     <div class="container">
-      <p id="footer-partner">Gestionado para Impor-Repuestos · Envíos a Medellín, Bogotá, Cali, Barranquilla y todo Colombia.</p>
+      <p id="footer-partner">Gestionado para Impor-Repuestos · Despachos a las 32 capitales de Colombia.</p>
       <p id="footer-disclaimer" class="disclaimer"></p>
     </div>
   </footer>
